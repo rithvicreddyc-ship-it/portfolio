@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rithvic Reddy C | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050509;
+            color: #f4f4f7;
+            font-family: Inter, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        ::selection {
+            background: #9275ff;
+            color: white;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -30%;
+            z-index: -5;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(126, 91, 255, .22), transparent 25%),
+                radial-gradient(circle at 85% 15%, rgba(44, 205, 255, .15), transparent 24%),
+                radial-gradient(circle at 70% 80%, rgba(255, 72, 188, .13), transparent 25%);
+            filter: blur(50px);
+            animation: backgroundMove 15s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+            background-size: 70px 70px;
+        }
+
+        @keyframes backgroundMove {
+            to {
+                transform: translate(4%, 3%) scale(1.08);
+            }
+        }
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        /* CURSOR */
+
+        .cursor {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px #5de7ff, 0 0 25px #8c6cff;
+            transition: width .2s, height .2s;
+        }
+
+        .cursor::after {
+            content: "";
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(93, 231, 255, .6);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: .25s;
+        }
+
+        .cursor.hover {
+            width: 6px;
+            height: 6px;
+        }
+
+        .cursor.hover::after {
+            width: 52px;
+            height: 52px;
+            border-color: #ff6fc9;
+        }
+
+        /* PROGRESS */
+
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            z-index: 999;
+            background: linear-gradient(90deg, #8c6cff, #5de7ff, #ff6fc9);
+        }
+
+        /* COMMON */
+
+        .container {
+            width: min(1160px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        .section {
+            padding: 120px 0;
+        }
+
+        .label {
+            font: 10px "DM Mono", monospace;
+            letter-spacing: 3px;
+            color: #888b98;
+            text-transform: uppercase;
+        }
+
+        .title {
+            font: 700 clamp(45px, 6vw, 78px) "Space Grotesk", sans-serif;
+            line-height: .95;
+            letter-spacing: -4px;
+            margin-top: 14px;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, #fff, #a99aff, #5de7ff, #ff72c9);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 7s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            to {
+                background-position: 220% center;
+            }
+        }
+
+        .text {
+            color: #999ba7;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* NAV */
+
+        .nav {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1130px, calc(100% - 30px));
+            height: 62px;
+            padding: 0 18px;
+            border: 1px solid rgba(255, 255, 255, .09);
+            background: rgba(5, 5, 9, .72);
+            backdrop-filter: blur(22px);
+            border-radius: 18px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font: 700 19px "Space Grotesk", sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #5de7ff;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navlinks a {
+            font: 10px "DM Mono", monospace;
+            color: #858793;
+            transition: .25s;
+        }
+
+        .navlinks a:hover {
+            color: white;
+        }
+
+        .navmail {
+            font: 700 9px "DM Mono", monospace;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 10px;
+        }
+
+        .menu {
+            display: none;
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, .15);
+            padding: 8px 11px;
+            border-radius: 9px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            padding-top: 145px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 11px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            background: rgba(255, 255, 255, .03);
+            border-radius: 30px;
+            font: 9px "DM Mono", monospace;
+            color: #bbb;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #68e89a;
+            box-shadow: 0 0 14px #68e89a;
+        }
+
+        .hero h1 {
+            font: 700 clamp(68px, 9vw, 125px) "Space Grotesk", sans-serif;
+            line-height: .82;
+            letter-spacing: -8px;
+            margin: 30px 0;
+        }
+
+        .hero .text {
+            max-width: 650px;
+            font-size: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 17px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            font-size: 10px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            border-color: #5de7ff;
+        }
+
+        .btn.main {
+            border: none;
+            background: linear-gradient(100deg, #8368ff, #5c9dff);
+        }
+
+        /* PHOTO */
+
+        .hero-photo {
+            height: 570px;
+            position: relative;
+        }
+
+        .photo {
+            position: absolute;
+            inset: 20px 20px 0 45px;
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: #111;
+            transform: rotate(2deg);
+            box-shadow: 0 35px 100px rgba(0, 0, 0, .55);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 55%, rgba(0, 0, 0, .65));
+        }
+
+        .float {
+            position: absolute;
+            z-index: 2;
+            padding: 12px 14px;
+            border-radius: 13px;
+            background: rgba(5, 5, 10, .8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, .1);
+            font: 9px "DM Mono", monospace;
+        }
+
+        .f1 {
+            top: 65px;
+            left: 0;
+            color: #5de7ff;
+        }
+
+        .f2 {
+            right: 0;
+            bottom: 65px;
+            color: #b9aaff;
+        }
+
+        .f3 {
+            top: 15px;
+            right: 20px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ff75ca;
+        }
+
+        /* ABOUT */
+
+        .about-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 50px;
+            align-items: end;
+            margin-bottom: 40px;
+        }
+
+        .about-top .text {
+            max-width: 600px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 14px;
+        }
+
+        .card {
+            position: relative;
+            padding: 30px;
+            border-radius: 23px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            background: linear-gradient(145deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015));
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .card:hover {
+            border-color: rgba(140, 108, 255, .3);
+            transform: translateY(-4px);
+        }
+
+        .quote {
+            font: 500 clamp(28px, 3vw, 42px) "Space Grotesk", sans-serif;
+            line-height: 1.15;
+            letter-spacing: -2px;
+        }
+
+        .quote span {
+            color: #5de7ff;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            padding: 17px;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 14px;
+        }
+
+        .stat strong {
+            font: 700 31px "Space Grotesk", sans-serif;
+            display: block;
+        }
+
+        .stat small {
+            font: 9px "DM Mono", monospace;
+            color: #777985;
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            font: 600 25px "Space Grotesk", sans-serif;
+            margin: 10px 0;
+        }
+
+        /* SKILLS */
+
+        .skills-head {
+            margin-bottom: 40px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .skill {
+            min-height: 200px;
+        }
+
+        .num {
+            font: 32px "Space Grotesk", sans-serif;
+            color: #a99aff;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 18px;
+        }
+
+        .chip {
+            padding: 7px 9px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 8px;
+            color: #bbbcc5;
+            font-size: 9px;
+            background: rgba(255, 255, 255, .025);
+        }
+
+        /* PROJECTS */
+
+        .projects-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: end;
+            margin-bottom: 40px;
+        }
+
+        .projects-head .text {
+            max-width: 560px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .project {
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-num {
+            font: 9px "DM Mono", monospace;
+            color: #5de7ff;
+        }
+
+        .project h3 {
+            font: 600 35px "Space Grotesk", sans-serif;
+            line-height: 1;
+            margin: 15px 0;
+        }
+
+        .project-link {
+            font: 800 9px "DM Mono", monospace;
+            color: #b6aaff;
+        }
+
+        /* TERMINAL */
+
+        .terminal {
+            margin-top: 15px;
+            background: #08090d;
+            border: 1px solid rgba(255, 255, 255, .09);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .term-head {
+            height: 42px;
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .term-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #33353e;
+        }
+
+        .term-body {
+            padding: 25px;
+            font: 11px/2 "DM Mono", monospace;
+        }
+
+        .cyan {
+            color: #5de7ff;
+        }
+
+        .purple {
+            color: #a99aff;
+        }
+
+        .green {
+            color: #72e5a0;
+        }
+
+        .pink {
+            color: #ff73c8;
+        }
+
+        /* JOURNEY */
+
+        .journey {
+            display: grid;
+            grid-template-columns: .75fr 1.25fr;
+            gap: 14px;
+        }
+
+        .edu {
+            min-height: 310px;
+        }
+
+        .edu h3 {
+            font-size: 35px;
+            margin-top: 15px;
+        }
+
+        .timeline {
+            border-left: 1px solid rgba(255, 255, 255, .12);
+            padding-left: 28px;
+        }
+
+        .item {
+            position: relative;
+            padding-bottom: 35px;
+        }
+
+        .item:last-child {
+            padding-bottom: 0;
+        }
+
+        .item::before {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8c6cff;
+            left: -33px;
+            top: 6px;
+            box-shadow: 0 0 16px #8c6cff;
+        }
+
+        .item small {
+            font: 9px "DM Mono", monospace;
+            color: #5de7ff;
+        }
+
+        .item h3 {
+            font-size: 21px;
+            margin: 5px 0;
+        }
+
+        /* FUTURE */
+
+        .next {
+            min-height: 330px;
+        }
+
+        .next .title {
+            max-width: 700px;
+        }
+
+        .next .text {
+            max-width: 670px;
+            margin-top: 25px;
+        }
+
+        .bigword {
+            position: absolute;
+            right: 20px;
+            bottom: -15px;
+            font: 700 100px "Space Grotesk", sans-serif;
+            color: rgba(255, 255, 255, .035);
+        }
+
+        /* CONTACT */
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 14px;
+        }
+
+        .contact-title {
+            font: 700 clamp(50px, 6vw, 80px) "Space Grotesk", sans-serif;
+            line-height: .9;
+            letter-spacing: -5px;
+            margin: 25px 0;
+        }
+
+        .contact-links {
+            display: grid;
+            gap: 10px;
+        }
+
+        .contact-links a {
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .025);
+            font-size: 11px;
+            transition: .25s;
+        }
+
+        .contact-links a:hover {
+            transform: translateX(5px);
+            border-color: #5de7ff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 28px 0;
+            color: #696b76;
+            font: 9px "DM Mono", monospace;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: .8s;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TABLET */
+
+        @media(max-width:900px) {
+
+            .navlinks,
+            .navmail {
+                display: none;
+            }
+
+            .menu {
+                display: block;
+            }
+
+            .hero-grid,
+            .cards,
+            .journey,
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-photo {
+                height: 500px;
+            }
+
+            .about-top,
+            .projects-head {
+                display: block;
+            }
+
+            .about-top .text,
+            .projects-head .text {
+                margin-top: 20px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:600px) {
+
+            body {
+                cursor: auto;
+            }
+
+            .cursor {
+                display: none;
+            }
+
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .section {
+                padding: 90px 0;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .hero h1 {
+                font-size: 67px;
+                letter-spacing: -5px;
+            }
+
+            .hero-photo {
+                height: 420px;
+            }
+
+            .photo {
+                inset: 15px 12px 0;
+            }
+
+            .skills,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 50px;
+                letter-spacing: -3px;
+            }
+
+            .project {
+                min-height: 310px;
+            }
+
+            .card {
+                padding: 23px;
+            }
+
+            .footer {
+                display: block;
+            }
+
+            .footer div+div {
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="progress" id="progress"></div>
+    <canvas id="stars"></canvas>
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav">
+
+        <a href="#home" class="logo">
+            RITHVIC<span>.</span>
+        </a>
+
+        <div class="navlinks">
+            <a href="#about">ABOUT</a>
+            <a href="#skills">SKILLS</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#journey">JOURNEY</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+
+        <a href="mailto:rithvicreddyc@gmail.com" class="navmail">
+            LET'S TALK ↗
+        </a>
+
+        <button class="menu" id="menu">
+            ☰
+        </button>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="container hero-grid">
+
+            <div class="reveal">
+
+                <div class="status">
+                    <span class="dot"></span>
+                    COMPUTER SCIENCE STUDENT
+                </div>
+
+                <h1>
+                    Rithvic<br>
+                    <span class="gradient">Reddy C.</span>
+                </h1>
+
+                <p class="text">
+                    I'm a second-year B.Tech Computer Science student at
+                    Lovely Professional University. I enjoy coding, building
+                    projects, participating in hackathons and continuously
+                    learning new technologies.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="btn main">
+                        EXPLORE MY WORK ↗
+                    </a>
+
+                    <!-- UPDATED CV LINK -->
+                    <a href="https://github.com/rithvicreddyc-ship-it/cv/blob/main/Screenshot%202026-09-02%20220212.png"
+                        target="_blank" class="btn">
+                        VIEW CV ↗
+                    </a>
+
+                    <a href="#contact" class="btn">
+                        CONTACT ME
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-photo reveal">
+
+                <div class="photo">
+
+                    <img src="profile.png" alt="Rithvic Reddy">
+
+                </div>
+
+                <div class="float f1">
+                    &lt; developer / &gt;
+                </div>
+
+                <div class="float f2">
+                    PYTHON · C · C++
+                </div>
+
+                <div class="float f3">
+                    B.TECH<br>
+                    YEAR 02
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+
+        <div class="container">
+
+            <div class="about-top reveal">
+
+                <div>
+
+                    <div class="label">
+                        01 / ABOUT ME
+                    </div>
+
+                    <h2 class="title">
+                        Learning.<br>
+                        <span class="gradient">Building.</span>
+                    </h2>
+
+                </div>
+
+                <p class="text">
+                    I'm currently developing my programming fundamentals
+                    while exploring web development, databases and
+                    AI-oriented projects. I prefer learning by creating
+                    something practical.
+                </p>
+
+            </div>
+
+
+            <div class="cards">
+
+                <div class="card reveal">
+
+                    <div class="quote">
+                        "Every project is another step toward becoming a
+                        <span>better developer.</span>"
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="stat">
+                            <strong>03</strong>
+                            <small>Projects</small>
+                        </div>
+
+                        <div class="stat">
+                            <strong>∞</strong>
+                            <small>Ideas to build</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card reveal">
+
+                    <div class="label">
+                        CURRENT FOCUS
+                    </div>
+
+                    <h3>
+                        Curiosity over comfort.
+                    </h3>
+
+                    <p class="text">
+                        I'm working on improving my coding skills,
+                        understanding how real applications are built
+                        and gaining experience through projects and
+                        hackathons.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="section" id="skills">
+
+        <div class="container">
+
+            <div class="skills-head reveal">
+
+                <div class="label">
+                    02 / SKILLS
+                </div>
+
+                <h2 class="title">
+                    My current<br>
+                    <span class="gradient">toolbox.</span>
+                </h2>
+
+                <p class="text" style="margin-top:20px;max-width:620px;">
+                    Technologies and tools I currently use while learning
+                    and building projects.
+                </p>
+
+            </div>
+
+
+            <div class="skills">
+
+                <div class="card skill reveal">
+
+                    <div class="num">01</div>
+
+                    <h3>
+                        Programming
+                    </h3>
+
+                    <div class="chips">
+                        <span class="chip">Python</span>
+                        <span class="chip">C</span>
+                        <span class="chip">C++</span>
+                    </div>
+
+                </div>
+
+
+                <div class="card skill reveal">
+
+                    <div class="num">02</div>
+
+                    <h3>
+                        Web
+                    </h3>
+
+                    <div class="chips">
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">Basic JS</span>
+                    </div>
+
+                </div>
+
+
+                <div class="card skill reveal">
+
+                    <div class="num">03</div>
+
+                    <h3>
+                        Database
+                    </h3>
+
+                    <div class="chips">
+                        <span class="chip">DBMS</span>
+                    </div>
+
+                </div>
+
+
+                <div class="card skill reveal">
+
+                    <div class="num">04</div>
+
+                    <h3>
+                        Tools
+                    </h3>
+
+                    <div class="chips">
+                        <span class="chip">Git</span>
+                        <span class="chip">GitHub</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section class="section" id="projects">
+
+        <div class="container">
+
+            <div class="projects-head reveal">
+
+                <div>
+
+                    <div class="label">
+                        03 / PROJECTS
+                    </div>
+
+                    <h2 class="title">
+                        What I've<br>
+                        <span class="gradient">built.</span>
+                    </h2>
+
+                </div>
+
+                <p class="text">
+                    These projects represent some of the things I've
+                    explored while learning Python, AI concepts and
+                    practical problem solving.
+                </p>
+
+            </div>
+
+
+            <div class="projects">
+
+
+                <!-- PROJECT 01 -->
+
+                <div class="card project reveal">
+
+                    <div>
+
+                        <div class="project-num">
+                            PROJECT 01 · PYTHON
+                        </div>
+
+                        <h3>
+                            AI Expense Tracker
+                        </h3>
+
+                        <p class="text">
+                            A project focused on tracking expenses and
+                            exploring ways technology can make personal
+                            expense management easier.
+                        </p>
+
+                    </div>
+
+                    <a class="project-link"
+                        href="https://github.com/rithvicreddyc-ship-it/ai-Expence-Traker"
+                        target="_blank">
+                        VIEW PROJECT ON GITHUB ↗
+                    </a>
+
+                </div>
+
+
+                <!-- PROJECT 02 -->
+
+                <div class="card project reveal">
+
+                    <div>
+
+                        <div class="project-num">
+                            PROJECT 02 · AI
+                        </div>
+
+                        <h3>
+                            Medical Bills Fraud Detector
+                        </h3>
+
+                        <p class="text">
+                            An AI-oriented project exploring the detection
+                            of suspicious patterns in medical billing
+                            information.
+                        </p>
+
+                    </div>
+
+                    <a class="project-link"
+                        href="https://github.com/rithvicreddyc-ship-it/medical-bills-fraud-detector"
+                        target="_blank">
+                        VIEW PROJECT ON GITHUB ↗
+                    </a>
+
+                </div>
+
+
+                <!-- PROJECT 03 - TRAVEL EXPENSE -->
+
+                <div class="card project reveal">
+
+                    <div>
+
+                        <div class="project-num">
+                            PROJECT 03 · WEB
+                        </div>
+
+                        <h3>
+                            Travel Expense Project
+                        </h3>
+
+                        <p class="text">
+                            A travel expense planning project designed to
+                            estimate and organize travel costs for easier
+                            trip budgeting and planning.
+                        </p>
+
+                    </div>
+
+                    <a class="project-link"
+                        href="https://github.com/rithvicreddyc-ship-it/project-3-travell-expence-"
+                        target="_blank">
+                        VIEW PROJECT ON GITHUB ↗
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- TERMINAL -->
+
+            <div class="terminal reveal">
+
+                <div class="term-head">
+                    <span class="term-dot"></span>
+                    <span class="term-dot"></span>
+                    <span class="term-dot"></span>
+                </div>
+
+                <div class="term-body">
+
+                    <div>
+                        <span class="purple">rithvic@lpu</span>:
+                        <span class="cyan">~/projects</span>
+                        $ python build.py
+                    </div>
+
+                    <div class="green">
+                        → finding an idea...
+                    </div>
+
+                    <div class="green">
+                        → writing code...
+                    </div>
+
+                    <div class="pink">
+                        → something broke...
+                    </div>
+
+                    <div class="green">
+                        → learning why...
+                    </div>
+
+                    <div class="green">
+                        → fixing it...
+                    </div>
+
+                    <div>
+                        <span class="purple">status:</span>
+                        <span class="cyan">still building_</span>
+                        <span class="pink">▌</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOURNEY -->
+
+    <section class="section" id="journey">
+
+        <div class="container">
+
+            <div class="about-top reveal">
+
+                <div>
+
+                    <div class="label">
+                        04 / JOURNEY
+                    </div>
+
+                    <h2 class="title">
+                        Where I am.<br>
+                        <span class="gradient">What's next.</span>
+                    </h2>
+
+                </div>
+
+                <p class="text">
+                    I'm still at the beginning of my journey. Instead of
+                    pretending to have everything figured out, I'm focused
+                    on learning, experimenting and improving.
+                </p>
+
+            </div>
+
+
+            <div class="journey">
+
+                <div class="card edu reveal">
+
+                    <div class="label">
+                        EDUCATION
+                    </div>
+
+                    <h3>
+                        B.Tech CSE
+                    </h3>
+
+                    <p class="text">
+                        Lovely Professional University
+                    </p>
+
+                    <div class="buttons">
+
+                        <span class="btn">
+                            2ND YEAR
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card reveal">
+
+                    <div class="timeline">
+
+                        <div class="item">
+
+                            <small>
+                                01 · NOW
+                            </small>
+
+                            <h3>
+                                Improve fundamentals
+                            </h3>
+
+                            <p class="text">
+                                Strengthening programming, DBMS and
+                                web development concepts.
+                            </p>
+
+                        </div>
+
+
+                        <div class="item">
+
+                            <small>
+                                02 · ACTIVE
+                            </small>
+
+                            <h3>
+                                Hackathons
+                            </h3>
+
+                            <p class="text">
+                                Participating in hackathons to gain
+                                experience building ideas with teams.
+                            </p>
+
+                        </div>
+
+
+                        <div class="item">
+
+                            <small>
+                                03 · NEXT
+                            </small>
+
+                            <h3>
+                                Create achievements
+                            </h3>
+
+                            <p class="text">
+                                I don't have major achievements yet.
+                                I'm working toward creating them through
+                                consistent learning and projects.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FUTURE -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="card next reveal">
+
+                <div class="label">
+                    05 / FUTURE
+                </div>
+
+                <h2 class="title">
+                    The portfolio<br>
+                    should <span class="gradient">grow.</span>
+                </h2>
+
+                <p class="text">
+                    More projects. More hackathons. Better programming.
+                    New technologies. Stronger problem solving.
+                    This page is meant to change as I do.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="https://github.com/rithvicreddyc-ship-it"
+                        target="_blank" class="btn main">
+                        FOLLOW MY JOURNEY ↗
+                    </a>
+
+                </div>
+
+                <div class="bigword">
+                    NEXT
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+
+        <div class="container">
+
+            <div class="contact">
+
+                <div class="card reveal">
+
+                    <div class="label">
+                        06 / CONTACT
+                    </div>
+
+                    <h2 class="contact-title">
+                        Let's build<br>
+                        <span class="gradient">something.</span>
+                    </h2>
+
+                    <p class="text">
+                        Have a project idea, hackathon opportunity,
+                        collaboration or simply want to connect?
+                        Feel free to reach out.
+                    </p>
+
+                    <div class="buttons">
+
+                        <a href="mailto:rithvicreddyc@gmail.com"
+                            class="btn main">
+                            SEND EMAIL ↗
+                        </a>
+
+                        <!-- UPDATED CV LINK -->
+                        <a href="https://github.com/rithvicreddyc-ship-it/cv/blob/main/Screenshot%202026-09-02%20220212.png"
+                            target="_blank" class="btn">
+                            VIEW CV ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-links reveal">
+
+                    <a href="https://github.com/rithvicreddyc-ship-it"
+                        target="_blank">
+                        GitHub
+                        <span style="float:right">↗</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/rithvic-reddy/"
+                        target="_blank">
+                        LinkedIn
+                        <span style="float:right">↗</span>
+                    </a>
+
+                    <a href="mailto:rithvicreddyc@gmail.com">
+                        rithvicreddyc@gmail.com
+                        <span style="float:right">↗</span>
+                    </a>
+
+                    <!-- UPDATED CV LINK -->
+                    <a href="https://github.com/rithvicreddyc-ship-it/cv/blob/main/Screenshot%202026-09-02%20220212.png"
+                        target="_blank">
+                        My CV
+                        <span style="float:right">↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer">
+
+            <div>
+                © <span id="year"></span> Rithvic Reddy C
+            </div>
+
+            <div>
+                KEEP LEARNING · KEEP BUILDING
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        const cursor = document.getElementById("cursor");
+
+        document.addEventListener("mousemove", function (e) {
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
+        });
+
+
+        document.querySelectorAll("a,button,.card,.chip")
+            .forEach(function (el) {
+
+                el.addEventListener("mouseenter", function () {
+                    cursor.classList.add("hover");
+                });
+
+                el.addEventListener("mouseleave", function () {
+                    cursor.classList.remove("hover");
+                });
+
+            });
+
+
+        /* STARS */
+
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+
+        let stars = [];
+        let width;
+        let height;
+
+        function resizeStars() {
+
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+
+            stars = [];
+
+            let amount =
+                Math.min(170, Math.floor(width * height / 9000));
+
+            for (let i = 0; i < amount; i++) {
+
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1 + .2,
+                    speed: Math.random() * .2 + .03,
+                    opacity: Math.random() * .5 + .1
+                });
+
+            }
+
+        }
+
+
+        function animateStars() {
+
+            ctx.clearRect(0, 0, width, height);
+
+            stars.forEach(function (star) {
+
+                star.y -= star.speed;
+
+                if (star.y < 0) {
+                    star.y = height;
+                }
+
+                ctx.globalAlpha = star.opacity;
+                ctx.fillStyle = "#fff";
+
+                ctx.beginPath();
+                ctx.arc(
+                    star.x,
+                    star.y,
+                    star.r,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+            });
+
+            requestAnimationFrame(animateStars);
+
+        }
+
+
+        resizeStars();
+        animateStars();
+
+        window.addEventListener("resize", resizeStars);
+
+
+        /* SCROLL PROGRESS */
+
+        const progress = document.getElementById("progress");
+
+        window.addEventListener("scroll", function () {
+
+            const total =
+                document.documentElement.scrollHeight -
+                window.innerHeight;
+
+            progress.style.width =
+                (window.scrollY / total) * 100 + "%";
+
+        });
+
+
+        /* REVEAL */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        const observer =
+            new IntersectionObserver(function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                    }
+
+                });
+
+            }, {
+                threshold: .12
+            });
+
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+
+        /* YEAR */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        /* MOBILE MENU */
+
+        const menu = document.getElementById("menu");
+        const navlinks = document.querySelector(".navlinks");
+
+        menu.addEventListener("click", function () {
+
+            if (navlinks.style.display === "flex") {
+
+                navlinks.style.display = "none";
+
+            } else {
+
+                navlinks.style.display = "flex";
+                navlinks.style.position = "absolute";
+                navlinks.style.top = "62px";
+                navlinks.style.right = "0";
+                navlinks.style.flexDirection = "column";
+                navlinks.style.padding = "18px";
+                navlinks.style.gap = "16px";
+                navlinks.style.background = "rgba(5,5,9,.96)";
+                navlinks.style.border =
+                    "1px solid rgba(255,255,255,.1)";
+                navlinks.style.borderRadius = "15px";
+
+            }
+
+        });
+
+
+        navlinks.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                if (window.innerWidth <= 900) {
+                    navlinks.style.display = "none";
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
